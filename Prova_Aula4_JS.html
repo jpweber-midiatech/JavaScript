@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova Aula 4</title>
+</head>
+<body>
+    <script>
+        let lista = [];
+
+
+        while (true) {
+        let opcao = prompt(
+            "Escolha uma opção:\n" +
+            "1 - Adicionar item\n" +
+            "2 - Remover item\n" +
+            "3 - Exibir lista\n" +
+            "4 - Atualizar item\n" +
+            "5 - Sair"
+        );
+
+        if (opcao === "1") {
+            let item = prompt("Digite o nome do item:");
+            if (item && item.trim() !== "") {
+            lista.push(item);
+            console.log(`Item "${item}" adicionado.`);
+            }
+
+        } else if (opcao === "2") {
+            let indice = parseInt(prompt("Digite o índice do item a remover:"));
+            if (!isNaN(indice) && indice >= 0 && indice < lista.length) {
+            let removido = lista.splice(indice, 1);
+            console.log(`Item "${removido}" removido.`);
+            } else {
+            console.log("Índice inválido.");
+            }
+
+        } else if (opcao === "3") {
+            console.log("Lista de compras:");
+            let i = 0;
+            for (let item of lista) {
+            console.log(`${i}: ${item}`);
+            i++;
+            }
+
+        } else if (opcao === "4") {
+            let indice = parseInt(prompt("Digite o índice do item a atualizar:"));
+            if (!isNaN(indice) && indice >= 0 && indice < lista.length) {
+            let novoItem = prompt("Digite o novo valor:");
+            lista[indice] = novoItem;
+            console.log("Item atualizado com sucesso.");
+            } else {
+            console.log("Índice inválido.");
+            }
+
+        } else if (opcao === "5") {
+            console.log("Encerrando programa...");
+            break;
+
+        } else {
+            console.log("Opção inválida.");
+        }
+        }
+    </script>
+</body>
+</html>

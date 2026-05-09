@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova Aula 6</title>
+</head>
+<body>
+    <script>
+
+        let tarefas = [];
+
+        const adicionarTarefa = function(tarefa) {
+        tarefas.push(tarefa);
+        console.log(`Tarefa "${tarefa}" adicionada.`);
+        };
+
+        const listarTarefas = () => {
+        console.log("Lista de tarefas:");
+        if (tarefas.length === 0) {
+            console.log("Nenhuma tarefa cadastrada.");
+        } else {
+            tarefas.forEach((tarefa, index) => {
+            console.log(`${index}: ${tarefa}`);
+            });
+        }
+        };
+
+        function executarOperacao(callback) {
+        callback();
+        }
+
+        function removerTarefa() {
+        let indice = parseInt(prompt("Digite o índice da tarefa a remover:"));
+        if (!isNaN(indice) && indice >= 0 && indice < tarefas.length) {
+            let removida = tarefas.splice(indice, 1);
+            console.log(`Tarefa "${removida}" removida.`);
+        } else {
+            console.log("Índice inválido.");
+        }
+        }
+
+        function atualizarTarefa() {
+        let indice = parseInt(prompt("Digite o índice da tarefa a atualizar:"));
+        if (!isNaN(indice) && indice >= 0 && indice < tarefas.length) {
+            let nova = prompt("Digite a nova tarefa:");
+            tarefas[indice] = nova;
+            console.log("Tarefa atualizada.");
+        } else {
+            console.log("Índice inválido.");
+        }
+        }
+
+        function concluirTarefa() {
+        let indice = parseInt(prompt("Digite o índice da tarefa a concluir:"));
+        if (!isNaN(indice) && indice >= 0 && indice < tarefas.length) {
+            if (!tarefas[indice].startsWith("✅")) {
+            tarefas[indice] = "✅ " + tarefas[indice];
+            console.log("Tarefa concluída.");
+            } else {
+            console.log("Tarefa já concluída.");
+            }
+        } else {
+            console.log("Índice inválido.");
+        }
+        }
+
+        while (true) {
+        let opcao = prompt(
+            "Escolha uma opção:\n" +
+            "1 - Adicionar tarefa\n" +
+            "2 - Listar tarefas\n" +
+            "3 - Remover tarefa\n" +
+            "4 - Atualizar tarefa\n" +
+            "5 - Concluir tarefa\n" +
+            "6 - Sair"
+        );
+
+        if (opcao === "1") {
+            let tarefa = prompt("Digite a tarefa:");
+            if (tarefa && tarefa.trim() !== "") {
+            adicionarTarefa(tarefa);
+            }
+
+        } else if (opcao === "2") {
+            listarTarefas();
+
+        } else if (opcao === "3") {
+            executarOperacao(removerTarefa);
+
+        } else if (opcao === "4") {
+            executarOperacao(atualizarTarefa);
+
+        } else if (opcao === "5") {
+            executarOperacao(concluirTarefa);
+
+        } else if (opcao === "6") {
+            console.log("Encerrando programa...");
+            break;
+
+        } else {
+            console.log("Opção inválida.");
+        }
+        }
+    </script>
+</body>
+</html>

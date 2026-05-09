@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Prova aula 8a</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .resultado {
+      margin-top: 15px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Aluno</h2>
+  <input type="text" id="nomeInput" placeholder="Nome do aluno">
+  <input type="number" id="notaInput" placeholder="Digite uma nota">
+  <button onclick="adicionarNota()">Adicionar Nota</button>
+  <button onclick="mostrarDados()">Mostrar Dados</button>
+
+  <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+  // Objeto literal
+  let aluno = {
+    nome: "",
+    notas: [],
+
+    calcularMedia: function() {
+      if (this.notas.length === 0) return 0;
+      let soma = this.notas.reduce((acc, n) => acc + n, 0);
+      return (soma / this.notas.length).toFixed(2);
+    }
+  };
+
+  function adicionarNota() {
+    const nomeInput = document.getElementById('nomeInput').value;
+    const notaInput = document.getElementById('notaInput').value;
+
+    if (nomeInput.trim() !== "") {
+      aluno.nome = nomeInput;
+    }
+
+    if (notaInput !== "") {
+      // Spread operator
+      aluno.notas = [...aluno.notas, Number(notaInput)];
+    }
+
+    document.getElementById('notaInput').value = "";
+  }
+
+  function mostrarDados() {
+    // Desestruturação
+    const { nome } = aluno;
+
+    const resultado = document.getElementById('resultado');
+    resultado.innerHTML = `
+      <p><strong>Nome:</strong> ${nome}</p>
+      <p><strong>Notas:</strong> ${aluno.notas.join(', ')}</p>
+      <p><strong>Média:</strong> ${aluno.calcularMedia()}</p>
+    `;
+  }
+</script>
+
+</body>
+</html>

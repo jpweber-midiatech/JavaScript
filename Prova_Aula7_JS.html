@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova aula 7</title>
+</head>
+<body>
+    <script>
+
+        let nomes = [];
+
+
+        function mostrarLista() {
+        console.log("Lista atual:", nomes);
+        }
+
+
+        while (true) {
+        let opcao = prompt(
+            "Escolha uma opção:\n" +
+            "1 - Adicionar nome\n" +
+            "2 - Filtrar nomes por letra\n" +
+            "3 - Buscar nome\n" +
+            "4 - Transformar nomes (MAIÚSCULAS)\n" +
+            "5 - Verificar tamanho dos nomes\n" +
+            "6 - Sair"
+        );
+
+        if (opcao === "1") {
+            let nome = prompt("Digite um nome:");
+            if (nome && nome.trim() !== "") {
+            nomes.push(nome);
+            console.log(`"${nome}" adicionado.`);
+            mostrarLista();
+            }
+
+        } else if (opcao === "2") {
+            let letra = prompt("Digite a letra inicial:");
+            if (letra && letra.length > 0) {
+            let filtrados = nomes.filter(nome =>
+                nome.toLowerCase().startsWith(letra.toLowerCase())
+            );
+            console.log("Nomes filtrados:", filtrados);
+            }
+
+        } else if (opcao === "3") {
+            let busca = prompt("Digite o nome exato para buscar:");
+            let encontrado = nomes.find(nome => nome === busca);
+
+            if (encontrado) {
+            console.log("Nome encontrado:", encontrado);
+            } else {
+            console.log("Nome não encontrado.");
+            }
+
+        } else if (opcao === "4") {
+            let maiusculos = nomes.map(nome => nome.toUpperCase());
+            console.log("Nomes em maiúsculas:", maiusculos);
+
+        } else if (opcao === "5") {
+            let todosValidos = nomes.every(nome => nome.length > 3);
+            console.log("Todos os nomes têm mais de 3 caracteres?", todosValidos);
+
+        } else if (opcao === "6") {
+            console.log("Encerrando programa...");
+            break;
+
+        } else {
+            console.log("Opção inválida.");
+        }
+        }
+    </script>
+    
+</body>
+</html>

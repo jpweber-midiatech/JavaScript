@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciador de Notas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+    }
+
+    .app {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 380px;
+    }
+
+    h2 { text-align: center; margin-top: 0; }
+
+    .row { display: flex; gap: 8px; }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.9; }
+
+    ul { list-style: none; padding: 0; margin-top: 16px; }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .remove {
+      background: #f44336;
+      padding: 6px 10px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>Notas</h2>
+
+    <div class="row">
+      <input type="text" id="titulo" placeholder="Título da nota" />
+      <button id="addBtn">Adicionar</button>
+    </div>
+
+    <ul id="lista"></ul>
+    <div id="empty" class="empty" style="display:none;">Nenhuma nota cadastrada.</div>
+  </div>
+
+  <script>
+    const input = document.getElementById('titulo');
+    const btn = document.getElementById('addBtn');
+    const lista = document.getElementById('lista');
+    const empty = document.getElementById('empty');
+
+    const STORAGE_KEY = 'notas_app_v1';
+
+    function getNotas() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    }
+
+    function saveNotas(notas) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notas));
+    }
+
+    function render() {
+      const notas = getNotas();
+      lista.innerHTML = '';
+
+      if (notas.length === 0) {
+        empty.style.display = 'block';
+        return;
+      } else {
+        empty.style.display = 'none';
+      }
+
+      notas.forEach((nota, index) => {
+        const li = document.createElement('li');
+
+        const span = document.createElement('span');
+        span.textContent = nota.titulo;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.textContent = 'Remover';
+        removeBtn.classList.add('remove');
+
+        removeBtn.addEventListener('click', () => {
+          removerNota(index);
+        });
+
+        li.appendChild(span);
+        li.appendChild(removeBtn);
+        lista.appendChild(li);
+      });
+    }
+
+    function adicionarNota() {
+      const titulo = input.value.trim();
+      if (titulo === '') return;
+
+      let notas = getNotas();
+
+      // garantir título único
+      if (notas.some(n => n.titulo.toLowerCase() === titulo.toLowerCase())) {
+        console.log('Nota com esse título já existe.');
+        return;
+      }
+
+      notas.push({ titulo });
+      saveNotas(notas);
+
+      input.value = '';
+      render();
+    }
+
+    function removerNota(index) {
+      let notas = getNotas();
+      notas.splice(index, 1);
+      saveNotas(notas);
+      render();
+    }
+
+    btn.addEventListener('click', adicionarNota);
+
+    // carregar ao abrir
+    render();
+  </script>
+</body>
+</html>

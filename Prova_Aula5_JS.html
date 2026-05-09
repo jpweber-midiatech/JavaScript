@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Prova aula 5</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #eee;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 5px;
+      width: auto;
+      background: #2196F3;
+    }
+
+    .actions button.delete {
+      background: #f44336;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Lista de Tarefas</h2>
+  <input type="text" id="taskInput" placeholder="Digite uma tarefa">
+  <button onclick="addTask()">Adicionar</button>
+
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  let tarefas = [];
+
+  function addTask() {
+    let input = document.getElementById('taskInput');
+    let texto = input.value.trim();
+
+    if (texto !== '') {
+      tarefas.push({ texto: texto, concluida: false });
+      input.value = '';
+      render();
+    }
+  }
+
+  function removeTask(index) {
+    tarefas.splice(index, 1);
+    render();
+  }
+
+  function toggleTask(index) {
+    tarefas[index].concluida = !tarefas[index].concluida;
+    render();
+  }
+
+  function render() {
+    let lista = document.getElementById('taskList');
+    lista.innerHTML = '';
+
+    for (let i = 0; i < tarefas.length; i++) {
+      let li = document.createElement('li');
+
+      let span = document.createElement('span');
+      span.textContent = tarefas[i].texto;
+
+      if (tarefas[i].concluida) {
+        span.classList.add('done');
+      }
+
+      let actions = document.createElement('div');
+      actions.classList.add('actions');
+
+      let btnDone = document.createElement('button');
+      btnDone.textContent = '✓';
+      btnDone.onclick = () => toggleTask(i);
+
+      let btnDelete = document.createElement('button');
+      btnDelete.textContent = 'X';
+      btnDelete.classList.add('delete');
+      btnDelete.onclick = () => removeTask(i);
+
+      actions.appendChild(btnDone);
+      actions.appendChild(btnDelete);
+
+      li.appendChild(span);
+      li.appendChild(actions);
+
+      lista.appendChild(li);
+    }
+  }
+</script>
+
+</body>
+</html>

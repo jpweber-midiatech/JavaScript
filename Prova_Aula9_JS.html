@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prova aula 9</title>
+</head>
+<body>
+    <script>
+        let aluno = {
+        nome: "Ana",
+        idade: 20,
+        notas: [6, 8, 7],
+
+        calcularMedia: function() {
+            let soma = this.notas.reduce((acc, nota) => acc + nota, 0);
+            return soma / this.notas.length;
+        }
+        };
+
+        const { nome, idade } = aluno;
+
+        // Spread 
+        aluno.notas = [...aluno.notas, 9];
+
+        // Função
+        function verificarSituacao(media) {
+        if (media >= 7) {
+            return "Aprovado";
+        } else {
+            return "Reprovado";
+        }
+        }
+
+        // dados
+        console.log("Nome:", nome);
+        console.log("Idade:", idade);
+
+        console.log("Notas:");
+        for (let nota of aluno.notas) {
+        console.log(nota);
+        }
+
+        // média
+        let mediaFinal = aluno.calcularMedia();
+        console.log("Média:", mediaFinal.toFixed(2));
+
+        // situação
+        console.log("Situação:", verificarSituacao(mediaFinal));
+    </script>
+</body>
+</html>

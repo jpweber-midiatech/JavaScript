@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .calculator {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .results {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Calculadora</h2>
+
+  <input type="number" id="num1" placeholder="Digite o primeiro número">
+  <input type="number" id="num2" placeholder="Digite o segundo número">
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div class="results" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+  let num1 = Number(document.getElementById('num1').value);
+  let num2 = Number(document.getElementById('num2').value);
+
+  let soma = num1 + num2;
+  let subtracao = num1 - num2;
+  let multiplicacao = num1 * num2;
+  let divisao = num2 !== 0 ? num1 / num2 : 'Erro (divisão por 0)';
+  let resto = num2 !== 0 ? num1 % num2 : 'Erro';
+
+  // operadores de atribuição
+  let resultado = num1;
+  resultado += num2;
+  let mais = resultado;
+
+  resultado -= num2;
+  let menos = resultado;
+
+  resultado *= num2;
+  let vezes = resultado;
+
+  resultado /= num2 || 1;
+  let divide = resultado;
+
+  document.getElementById('resultado').innerHTML = `
+    Soma: ${soma} <br>
+    Subtração: ${subtracao} <br>
+    Multiplicação: ${multiplicacao} <br>
+    Divisão: ${divisao} <br>
+    Resto: ${resto} <br><br>
+    += : ${mais} <br>
+    -= : ${menos} <br>
+    *= : ${vezes} <br>
+    /= : ${divide}
+  `;
+
+  console.log({soma, subtracao, multiplicacao, divisao, resto});
+}
+</script>
+
+</body>
+</html>
